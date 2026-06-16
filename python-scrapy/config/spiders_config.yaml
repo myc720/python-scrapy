@@ -1,0 +1,66 @@
+# ============================================================
+# 爬虫站点配置文件
+# 每个站点一个配置块，可通过 --target <name> 指定
+# ============================================================
+
+# 全局调度配置
+scheduler:
+  # 调度间隔（分钟），0 表示不启用定时调度
+  interval_minutes: 60
+  # 是否并行运行多个爬虫
+  parallel: false
+
+# 站点配置列表
+sites:
+  # ---- 示例站点 1：新闻资讯站 ----
+  news_example:
+    name: "news_example"
+    source: "示例新闻网"
+    start_urls:
+      - "https://news.example.com/latest"
+    allowed_domains:
+      - "news.example.com"
+      - "www.example.com"
+
+    # 抽取规则（XPath 或 CSS 选择器）
+    extraction_rules:
+      # 列表页 — 文章链接
+      article_links: "//div[contains(@class,'news-item')]//a[@class='title']/@href"
+
+      # 详情页 — 各字段
+      title: "//h1[@class='article-title']/text()"
+      content: "//div[@class='article-body']//p/text()"
+      summary: "//meta[@name='description']/@content"
+      publish_time: "//span[@class='publish-time']/text()"
+      author: "//span[@class='author-name']/text()"
+      category: "//div[@class='breadcrumb']/a[last()]/text()"
+      images: "//div[@class='article-body']//img/@src"
+      tags: "//div[@class='article-tags']/a/text()"
+
+    # 翻页
+    next_page_rule: "//a[contains(@class,'next-page')]/@href"
+    max_pages: 10
+
+    # Selenium配置
+    use_selenium: false
+    selenium_pool_size: 2
+
+  # ---- 示例站点 2：技术博客 ----
+  # tech_blog:
+  #   name: "tech_blog"
+  #   source: "技术博客"
+  #   start_urls:
+  #     - "https://tech-blog.example.com/"
+  #   allowed_domains:
+  #     - "tech-blog.example.com"
+  #   extraction_rules:
+  #     article_links: "//article//h2/a/@href"
+  #     title: "//h1/text()"
+  #     content: "//article//p/text()"
+  #     publish_time: "//time/@datetime"
+  #     author: "//span[@class='author']/text()"
+  #     category: "//div[@class='post-category']/text()"
+  #     images: "//article//img/@src"
+  #   next_page_rule: "//a[@rel='next']/@href"
+  #   max_pages: 20
+  #   use_selenium: false

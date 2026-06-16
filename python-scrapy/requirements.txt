@@ -1,0 +1,22 @@
+# Scrapy 核心
+Scrapy>=2.11.0
+
+# 数据库
+pymysql>=1.1.0
+DBUtils>=3.0.0
+
+# Selenium 动态渲染
+selenium>=4.15.0
+
+# 配置解析
+PyYAML>=6.0
+
+# 定时调度
+schedule>=1.2.0
+
+# 数据处理
+lxml>=4.9.0
+parsel>=1.8.0
+
+# 日志增强
+loguru>=0.7.0
